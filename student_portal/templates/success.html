@@ -1,0 +1,12 @@
+{% extends 'base.html' %} 
+{% block title %} 
+Registration Successful.
+{% endblock %} 
+{% block content %}
+<h2>Registration Successful!</h2>
+<p>
+    The student has been successfully registered. You can now view the
+    registered students and their selected courses.
+</p>
+<button><a href="{{ url_for('students')}}">Back to Students Page</a></button>
+{% endblock %}

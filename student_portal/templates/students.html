@@ -1,0 +1,36 @@
+{% extends 'base.html' %} 
+{% block title %} 
+Students 
+{% endblock %} 
+{% block content %}
+<h1>Registered Students</h1>
+<table border="1px solid black">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Course</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name | title }}</td>
+        <td>{{ student.email}}</td>
+        <td>
+            {% if student.age>=18 %} 
+                Adult
+            {% else %}
+                Minor
+            {% endif %}
+        </td>
+        <td>{{ student.gender}}</td>
+       <td>
+        {% for course in student.course %}
+        {{ course}},
+        {% endfor %} 
+       </td> 
+    </tr>
+    {% endfor %}
+
+</table>
+{% endblock %}

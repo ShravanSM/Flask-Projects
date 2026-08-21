@@ -1,0 +1,28 @@
+{% extends 'base.html' %} 
+{% block title %} 
+Register Form 
+{% endblock %} 
+{% block content %}
+<form method='POST'>
+    <label for="name">Name</label>
+    <input type="text" name="name" placeholder="Enter your name" value="{{name or ''}}"><br><br>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your Email" value="{{email or ''}}"><br><br>
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" placeholder="Enter your Age" value="{{age or ''}}"><br><br>
+    <label for="gender">Gender</label>
+    <input type="Radio" id="gender" name="gender" value="male" {% if gender == 'male' %}checked {% endif %}>male
+    <input type="Radio" name="gender" value="female" {% if gender == 'female' %}checked{% endif %}>female 
+    <input type="Radio" name="gender" value="other"{% if gender == 'other' %}checked{% endif %}>other 
+    <br><br>
+    <label for="course">Course:</label><br><br>
+    <input type="checkbox" id="course" name="course" value="Python" {% if 'Python' in course %}checked{% endif %}>Python
+    <input type="checkbox" name="course" value="Flask"{% if 'Flask' in course %}checked{% endif %}>Flask
+    <input type="checkbox" name="course" value="Data Science"{% if 'Data Science' in course %}checked{% endif %}>Data Science
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+{% for error in errors %}
+<p class="error">{{ error }}</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %} 
+{% block title %} 
+Student Registration Portal 
+{%endblock %} 
+{% block content %}
+<h1>Welcome to the Student Portal</h1>
+<p>
+    Student Registration Portal is a Flask-based web application that allows
+    students to register by providing their personal details, selecting
+    courses, and viewing registered students. The application demonstrates
+    form handling, validation, Jinja2 templates, and dynamic data rendering.
+</p>
+<a href="{{url_for('register_student')}}"> <button>Register</button></a>
+{% endblock %}
