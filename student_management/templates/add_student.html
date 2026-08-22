@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Add Student</h1>
+
+    <form method="POST">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+
+        <label for="course">Course</label>
+        <input id="course" type="text" name="course" required>
+
+        <label for="age">Age</label>
+        <input id="age" type="number" name="age" min="1" required>
+
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+            <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
