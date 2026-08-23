@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Create Support Ticket</h1>
+
+<form method="POST">
+
+    <label>Title</label>
+    <input type="text" name="title" required>
+
+    <label>Description</label>
+    <textarea name="description" required></textarea>
+
+    <label>Priority</label>
+
+    <select name="priority">
+
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+
+    </select>
+
+    <button type="submit">
+        Create Ticket
+    </button>
+
+</form>
+
+{% endblock %}

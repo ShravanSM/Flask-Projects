@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ ticket["title"] }}</h1>
+
+<p>
+    <strong>Status:</strong>
+    {{ ticket["status"] }}
+</p>
+
+<p>
+    <strong>Priority:</strong>
+    {{ ticket["priority"] }}
+</p>
+
+<p>
+    <strong>Description:</strong>
+</p>
+
+<p>{{ ticket["description"] }}</p>
+
+<hr>
+
+<h2>Comments</h2>
+
+{% if comments %}
+
+{% for comment in comments %}
+
+<div class="comment">
+
+    <strong>{{ comment["name"] }}</strong>
+
+    <p>{{ comment["comment"] }}</p>
+
+    <small>{{ comment["created_at"] }}</small>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>No comments yet.</p>
+
+{% endif %}
+
+<h3>Add Comment</h3>
+
+<form method="POST"
+      action="{{ url_for('add_comment', ticket_id=ticket['id']) }}">
+
+    <textarea name="comment" required></textarea>
+
+    <button type="submit">
+        Add Comment
+    </button>
+
+</form>
+
+{% endblock %}
